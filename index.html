@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO₂ Gas Stoichiometry Investigation - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .selector-container h3 {
+            margin-top: 0;
+            color: #e74c3c;
+            font-size: 1.3em;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+        
+        .standards-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+            min-height: 200px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .standard-item {
+            margin-bottom: 20px;
+            padding: 18px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #e74c3c;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .standard-text {
+            margin: 10px 0;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .activity-connection {
+            color: #666;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+            font-size: 0.95em;
+        }
+        
+        .connection-item {
+            margin: 6px 0;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .connection-item::before {
+            content: "•";
+            color: #f39c12;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .placeholder {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 60px 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #ccc;
+        }
+        
+        .coverage-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .full-coverage {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .partial-coverage {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .related-coverage {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            .selector-container {
+                display: none;
+            }
+            .standards-content {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>CO₂ Gas Stoichiometry Investigation</h1>
+    <p>Standards Alignment Tool - Baking Soda and Vinegar Engineering Design</p>
+</div>
+
+<div class="activity-overview">
+    <h2>Activity Overview</h2>
+    <div class="overview-grid">
+        <div class="overview-item">
+            <div class="overview-label">Grade Level</div>
+            High School Chemistry
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Duration</div>
+            45 minutes
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Standards Covered</div>
+            CHE.7.6, CHE.7.7, CHE.7.8 (3 standards in 1 activity)
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Investigation Method</div>
+            Gas collection by water displacement
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Learning Approach</div>
+            Engineering design with quantitative analysis
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Real-World Connection</div>
+            Airbag systems and gas generation technology
+        </div>
+    </div>
+</div>
+
+<div class="selector-container">
+    <h3>Select Your State Standards</h3>
+    <select id="stateSelector" onchange="displayStandards()">
+        <option value="">Choose your state...</option>
+        <option value="general">General Chemistry Standards (CHE.7.6, 7.7, 7.8)</option>
+        <option value="ngss">Next Generation Science Standards (NGSS)</option>
+        <option value="texas">Texas Essential Knowledge and Skills (TEKS)</option>
+        <option value="california">California Science Standards</option>
+        <option value="florida">Florida Standards</option>
+        <option value="newyork">New York State Learning Standards</option>
+        <option value="virginia">Virginia Science Standards of Learning</option>
+        <option value="georgia">Georgia Standards of Excellence</option>
+        <option value="northcarolina">North Carolina Essential Standards</option>
+        <option value="crosscurricular">Cross-Curricular Connections</option>
+    </select>
+</div>
+
+<div class="standards-content" id="standardsDisplay">
+    <div class="placeholder">
+        Select a state from the dropdown menu above to view aligned standards for this activity.
+    </div>
+</div>
+
+<script>
+const standardsData = {
+    general: {
+        title: "General Chemistry Standards (Target Standards)",
+        standards: [
+            {
+                code: "CHE.7.6",
+                coverage: "full",
+                text: "Use the ideal gas law to support the prediction of volume, mass, and number of particles produced in chemical reactions (i.e., gas stoichiometry).",
+                connections: [
+                    "Students apply PV = nRT to predict CO₂ volume from baking soda mass",
+                    "Calculate moles of gas produced and compare to theoretical predictions",
+                    "Use gas law to determine reactant quantities needed for specific volumes",
+                    "Analyze relationship between chemical quantities and gas properties"
+                ]
+            },
+            {
+                code: "CHE.7.7",
+                coverage: "full",
+                text: "Plan and conduct controlled scientific investigations to produce mathematical evidence that confirms that reactions involving gases conform to the law of conservation of mass.",
+                connections: [
+                    "Students weigh reaction system before and after gas-producing reaction",
+                    "Calculate expected mass loss from CO₂ escape using stoichiometry",
+                    "Compare actual mass change to calculated CO₂ mass as mathematical evidence",
+                    "Demonstrate that apparent mass loss equals mass of gas produced"
+                ]
+            },
+            {
+                code: "CHE.7.8",
+                coverage: "full",
+                text: "Enrichment: Using gas stoichiometry, calculate the volume of carbon dioxide needed to inflate a balloon to occupy a specific volume. Use an engineering design process to design, construct, evaluate, and improve a simulated air bag.",
+                connections: [
+                    "Students calculate CO₂ volumes needed for different airbag sizes",
+                    "Apply engineering design process to optimize reactant quantities",
+                    "Evaluate experimental results and propose design improvements",
+                    "Scale laboratory results to real-world airbag applications"
+                ]
+            }
+        ]
+    },
+    
+    ngss: {
+        title: "Next Generation Science Standards (NGSS)",
+        standards: [
+            {
+                code: "HS-PS1-7",
+                coverage: "full",
+                text: "Use mathematical representations to support the claim that atoms, and therefore mass, are conserved during a chemical reaction.",
+                connections: [
+                    "Mathematical calculation of mass before and after gas-producing reaction",
+                    "Quantitative evidence that mass loss equals CO₂ gas mass produced",
+                    "Stoichiometric analysis demonstrating atom conservation",
+                    "Use of balanced equations to support mass conservation claims"
+                ]
+            },
+            {
+                code: "HS-ETS1-4",
+                coverage: "partial",
+                text: "Use a computer simulation to model the impacts of proposed solutions to a complex real-world problem with numerous criteria and constraints.",
+                connections: [
+                    "Students model airbag gas generation for different vehicle types",
+                    "Evaluate design constraints like reaction speed and safety",
+                    "Note: Uses calculations rather than computer simulation",
+                    "Addresses real-world engineering problem with multiple criteria"
+                ]
+            },
+            {
+                code: "HS-PS1-4",
+                coverage: "related",
+                text: "Develop a model to illustrate that the release or absorption of energy from a chemical reaction system depends upon the changes in total bond energy.",
+                connections: [
+                    "Activity demonstrates energy release during acid-base reaction",
+                    "Students observe exothermic nature of baking soda-vinegar reaction",
+                    "Note: Focus on gas production rather than detailed energy analysis"
+                ]
+            }
+        ]
+    },
+    
+    texas: {
+        title: "Texas Essential Knowledge and Skills (TEKS)",
+        standards: [
+            {
+                code: "C.8(A)",
+                coverage: "full",
+                text: "Define and use the concept of a mole, Avogadro's number, and molar mass to solve problems.",
+                connections: [
+                    "Students calculate moles of reactants and products using molar mass",
+                    "Apply mole concept to predict gas volumes using ideal gas law",
+                    "Convert between mass, moles, and gas volume measurements",
+                    "Use Avogadro's number concepts in gas stoichiometry calculations"
+                ]
+            },
+            {
+                code: "C.8(D)",
+                coverage: "full",
+                text: "Use the law of conservation of mass to write and balance chemical equations.",
+                connections: [
+                    "Students verify conservation of mass in gas-producing reaction",
+                    "Use balanced equation (NaHCO₃ + CH₃COOH → products) for calculations",
+                    "Demonstrate that total mass remains constant despite gas escape",
+                    "Apply conservation principles to predict reaction outcomes"
+                ]
+            },
+            {
+                code: "C.9(B)",
+                coverage: "partial",
+                text: "Use the ideal gas law to describe the behavior of gases.",
+                connections: [
+                    "Apply PV = nRT to predict and analyze gas production",
+                    "Use ideal gas law for stoichiometric calculations",
+                    "Note: Focus on stoichiometry rather than comprehensive gas behavior"
+                ]
+            }
+        ]
+    },
+    
+    california: {
+        title: "California Science Standards",
+        standards: [
+            {
+                code: "Chemistry 3g",
+                coverage: "full",
+                text: "Students know how to use the gas laws to relate the pressure, temperature, and volume of any amount of an ideal gas or any mixture of ideal gases.",
+                connections: [
+                    "Students apply ideal gas law to predict CO₂ volumes",
+                    "Relate gas pressure, temperature, and volume to chemical quantities",
+                    "Use gas law relationships for stoichiometric predictions",
+                    "Analyze effect of temperature and pressure on gas production"
+                ]
+            },
+            {
+                code: "Chemistry 3f",
+                coverage: "partial",
+                text: "Students know how to apply Dalton's law of partial pressures to describe the composition of gases and Graham's law to describe diffusion of gases.",
+                connections: [
+                    "Students consider water vapor pressure in gas collection",
+                    "Account for atmospheric pressure in gas law calculations",
+                    "Note: Focus on gas stoichiometry rather than detailed gas mixing"
+                ]
+            }
+        ]
+    },
+    
+    florida: {
+        title: "Florida Standards",
+        standards: [
+            {
+                code: "SC.912.P.8.6",
+                coverage: "full",
+                text: "Distinguish between bonding forces holding compounds together and other attractive forces holding compounds together.",
+                connections: [
+                    "Students analyze chemical bonds broken and formed in reaction",
+                    "Distinguish between ionic and molecular compounds in reaction",
+                    "Understand intermolecular forces affecting gas behavior",
+                    "Apply bonding concepts to predict reaction products"
+                ]
+            },
+            {
+                code: "SC.912.P.8.7",
+                coverage: "partial",
+                text: "Interpret formula representations of molecules and compounds in terms of composition and structure.",
+                connections: [
+                    "Students work with molecular formulas (NaHCO₃, CH₃COOH, CO₂)",
+                    "Interpret structural relationships in chemical reactions",
+                    "Note: Emphasis on stoichiometry rather than detailed structure"
+                ]
+            }
+        ]
+    },
+    
+    newyork: {
+        title: "New York State Learning Standards",
+        standards: [
+            {
+                code: "PS3.1c",
+                coverage: "full",
+                text: "In all chemical reactions there is a conservation of mass, energy, and charge.",
+                connections: [
+                    "Students verify mass conservation in gas-producing reaction",
+                    "Calculate mass of reactants and products including escaped gas",
+                    "Demonstrate conservation principles through quantitative analysis",
+                    "Apply conservation laws to predict reaction outcomes"
+                ]
+            },
+            {
+                code: "PS3.1d",
+                coverage: "partial",
+                text: "A balanced chemical equation represents conservation of atoms in chemical reactions.",
+                connections: [
+                    "Students use balanced equation for stoichiometric calculations",
+                    "Apply equation coefficients to predict gas volumes",
+                    "Note: Focus on quantitative applications rather than equation balancing"
+                ]
+            }
+        ]
+    },
+    
+    virginia: {
+        title: "Virginia Science Standards of Learning",
+        standards: [
+            {
+                code: "CH.2a",
+                coverage: "full",
+                text: "Investigate and understand that experiments in which variables are measured, analyzed, and evaluated produce observations and verifiable data.",
+                connections: [
+                    "Students measure multiple variables (mass, volume, temperature)",
+                    "Analyze relationships between chemical quantities and gas properties",
+                    "Evaluate experimental accuracy through percent error calculations",
+                    "Produce verifiable data supporting gas law relationships"
+                ]
+            },
+            {
+                code: "CH.3f",
+                coverage: "partial",
+                text: "Investigate and understand gas laws, including Boyle's law, Charles's law, and Gay-Lussac's law.",
+                connections: [
+                    "Apply ideal gas law (combination of individual gas laws)",
+                    "Use gas law relationships for stoichiometric calculations",
+                    "Note: Focus on ideal gas law applications rather than individual gas laws"
+                ]
+            }
+        ]
+    },
+    
+    georgia: {
+        title: "Georgia Standards of Excellence",
+        standards: [
+            {
+                code: "SChC.3",
+                coverage: "full",
+                text: "Use mathematics and computational thinking to express the concentrations of solutions quantitatively.",
+                connections: [
+                    "Students calculate molar concentrations and quantities",
+                    "Apply mathematical relationships in gas stoichiometry",
+                    "Use computational thinking to predict gas volumes",
+                    "Express chemical relationships through quantitative analysis"
+                ]
+            },
+            {
+                code: "SChC.4",
+                coverage: "partial",
+                text: "Plan and carry out investigations to generate evidence supporting the law of conservation of mass in chemical reactions.",
+                connections: [
+                    "Students plan and conduct gas collection experiment",
+                    "Generate quantitative evidence for mass conservation",
+                    "Investigate conservation principles in gas-producing reactions",
+                    "Note: Specific focus on gas-phase conservation rather than general reactions"
+                ]
+            }
+        ]
+    },
+    
+    northcarolina: {
+        title: "North Carolina Essential Standards",
+        standards: [
+            {
+                code: "Chm.2.1.3",
+                coverage: "full",
+                text: "Explain stoichiometry as it relates to chemical formulas and chemical equations.",
+                connections: [
+                    "Students apply stoichiometric principles to gas-producing reactions",
+                    "Use chemical formulas and equations for quantitative predictions",
+                    "Calculate reactant and product quantities using stoichiometry",
+                    "Relate molecular formulas to experimental observations"
+                ]
+            },
+            {
+                code: "Chm.2.2.1",
+                coverage: "partial",
+                text: "Explain the energetics of chemical reactions (endothermic and exothermic).",
+                connections: [
+                    "Students observe energy changes during acid-base reaction",
+                    "Recognize exothermic nature of baking soda-vinegar reaction",
+                    "Note: Focus on gas production rather than detailed energy analysis"
+                ]
+            }
+        ]
+    },
+    
+    crosscurricular: {
+        title: "Cross-Curricular Connections",
+        standards: [
+            {
+                code: "Mathematics",
+                coverage: "related",
+                text: "Algebraic problem-solving and proportional reasoning in chemical calculations.",
+                connections: [
+                    "Solve multi-step algebraic equations using ideal gas law",
+                    "Apply proportional reasoning in stoichiometric calculations",
+                    "Use mathematical modeling to predict experimental outcomes",
+                    "Calculate percent error and analyze experimental accuracy"
+                ]
+            },
+            {
+                code: "Engineering Design",
+                coverage: "related",
+                text: "Engineering design process applied to real-world safety systems.",
+                connections: [
+                    "Apply engineering design cycle: define, design, test, improve",
+                    "Optimize gas generation systems for specific volume requirements",
+                    "Evaluate design constraints and performance criteria",
+                    "Scale laboratory results to real-world applications"
+                ]
+            },
+            {
+                code: "Physics",
+                coverage: "related",
+                text: "Gas laws and pressure-volume relationships in physical systems.",
+                connections: [
+                    "Apply ideal gas law from physics to chemical systems",
+                    "Understand pressure-volume relationships in gas collection",
+                    "Connect molecular behavior to macroscopic gas properties",
+                    "Analyze energy transfer in chemical and physical processes"
+                ]
+            },
+            {
+                code: "Environmental Science",
+                coverage: "related",
+                text: "Chemical reactions and gas production in environmental systems.",
+                connections: [
+                    "Understand CO₂ production and atmospheric chemistry",
+                    "Apply chemical principles to environmental gas cycles",
+                    "Analyze human activities affecting atmospheric composition",
+                    "Connect laboratory chemistry to environmental processes"
+                ]
+            }
+        ]
+    }
+};
+
+function displayStandards() {
+    const selector = document.getElementById('stateSelector');
+    const display = document.getElementById('standardsDisplay');
+    const selectedState = selector.value;
+    
+    if (!selectedState) {
+        display.innerHTML = '<div class="placeholder">Select a state from the dropdown menu above to view aligned standards for this activity.</div>';
+        return;
+    }
+    
+    const data = standardsData[selectedState];
+    if (!data) {
+        display.innerHTML = '<div class="placeholder">Standards data not available for selected state.</div>';
+        return;
+    }
+    
+    let html = `<h3>${data.title}</h3>`;
+    
+    data.standards.forEach(standard => {
+        const coverageClass = standard.coverage === 'full' ? 'full-coverage' : 
+                             standard.coverage === 'partial' ? 'partial-coverage' : 'related-coverage';
+        const coverageText = standard.coverage === 'full' ? 'Full Coverage' :
+                            standard.coverage === 'partial' ? 'Partial Coverage' : 'Related';
+        
+        html += `
+            <div class="standard-item">
+                <div class="coverage-badge ${coverageClass}">${coverageText}</div>
+                <div class="standard-code">${standard.code}</div>
+                <div class="standard-text">${standard.text}</div>
+                <div class="activity-connection">
+                    <strong>How this activity addresses the standard:</strong>
+                    ${standard.connections.map(conn => `<div class="connection-item">${conn}</div>`).join('')}
+                </div>
+            </div>
+        `;
+    });
+    
+    display.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
